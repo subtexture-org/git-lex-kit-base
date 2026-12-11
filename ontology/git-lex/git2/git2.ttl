@@ -1,9 +1,9 @@
-@prefix git2: <https://repolex.ai/ontology/git-lex/git2/> .
+@prefix git2: <https://subtexture.org/ontology/git-lex/git2/> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-<https://repolex.ai/ontology/git-lex/git2/> a owl:Ontology ;
+<https://subtexture.org/ontology/git-lex/git2/> a owl:Ontology ;
     rdfs:label "git-lex git2 Ontology" ;
     rdfs:comment "A verbatim mirror of the git2 (libgit2) object model, for the git2 objects git-lex reads. Classes = git2 types, properties = git2 accessors. Derived (non-library) values are named as such: git2:xsdDateTimeDerived, git2:ordinalDerived." ;
     owl:versionInfo "0.3.0" .

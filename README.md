@@ -83,7 +83,7 @@ The Base Kit declares four coordinated namespaces that represent the physical, s
 ```
 
 ### 1. Core Ontology (`git-lex:`)
-* **Namespace:** `https://repolex.ai/ontology/git-lex/` (`git-lex:`)
+* **Namespace:** `https://subtexture.org/ontology/git-lex/` (`git-lex:`)
 * **Authority:** `ontology/git-lex/git-lex.ttl`
 * Represents Git-lex's own machinery for tracking documents and statements:
   * `git-lex:Thing`: The universal base class for any identifiable entity with a stable IRI.
@@ -92,19 +92,19 @@ The Base Kit declares four coordinated namespaces that represent the physical, s
   * `git-lex:SpoEvent`: Event-sourced statement tracking representing added or removed triples across Git commits.
 
 ### 2. Frontmatter Parser Schema (`fm:`)
-* **Namespace:** `https://repolex.ai/ontology/git-lex/fm/` (`fm:`)
+* **Namespace:** `https://subtexture.org/ontology/git-lex/fm/` (`fm:`)
 * **Authority:** `ontology/git-lex/fm/fm.ttl`
 * Maps YAML frontmatter keys from markdown files directly into typed RDF statements during extraction.
 
 ### 3. Markdown Parser Schema (`md:`)
-* **Namespace:** `https://repolex.ai/ontology/git-lex/md/` (`md:`)
+* **Namespace:** `https://subtexture.org/ontology/git-lex/md/` (`md:`)
 * **Authority:** `ontology/git-lex/md/md.ttl`
 * Captures the syntactic structure of markdown documents:
   * Headings, code blocks, bulleted lists, and blockquotes.
   * Extracted markdown links (`md:linksTo`), root-relative links, and symbol `@mentions`.
 
 ### 4. Git Graph Schema (`git2:`)
-* **Namespace:** `https://repolex.ai/ontology/git-lex/git2/` (`git2:`)
+* **Namespace:** `https://subtexture.org/ontology/git-lex/git2/` (`git2:`)
 * **Authority:** `ontology/git-lex/git2/git2.ttl`
 * Models the immutable Git history as an RDF Directed Acyclic Graph (DAG):
   * `git2:Commit`: Represents a Git commit with its hash, message, author, committer, and timestamps.

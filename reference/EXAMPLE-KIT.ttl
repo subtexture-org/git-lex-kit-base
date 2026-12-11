@@ -1,10 +1,10 @@
-@prefix garden:  <https://repolex.ai/ontology/garden/> .
-@prefix git-lex: <https://repolex.ai/ontology/git-lex/> .
+@prefix garden:  <https://subtexture.org/ontology/garden/> .
+@prefix git-lex: <https://subtexture.org/ontology/git-lex/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
-<https://repolex.ai/ontology/garden> a owl:Ontology ;
+<https://subtexture.org/ontology/garden> a owl:Ontology ;
     rdfs:label "Garden Kit Ontology" ;
     rdfs:comment "What this kit is for, in one sentence." ;
     owl:versionInfo "0.1.0" .
