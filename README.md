@@ -1,6 +1,6 @@
 # Git-lex Base Kit (`git-lex-kit-base`)
 
-The foundational system kit for [Git-lex](https://github.com/repolex-ai/git-lex). It provides the core W3C RDF/OWL ontologies, parser vocabularies, frontmatter/markdown extraction schemas, Git commit graph semantics, and the default embedded web UI.
+The foundational system kit for [Git-lex](https://github.com/subtexture-org/git-lex). It provides the core W3C RDF/OWL ontologies, parser vocabularies, frontmatter/markdown extraction schemas, Git commit graph semantics, and the default embedded web UI.
 
 Every Git-lex repository depends on the Base Kit as its underlying semantic foundation. Other domain kits (such as `git-lex-kit-soul`, `git-lex-kit-copia`, `git-lex-kit-pan`, and `git-lex-kit-squad`) build on top of the classes and universal properties declared here.
 
@@ -25,7 +25,7 @@ git lex kit-update
 To manually add or re-install the base kit:
 
 ```bash
-git lex kit-add repolex-ai/git-lex-kit-base
+git lex kit-add subtexture-org/git-lex-kit-base
 ```
 
 ---
