@@ -1,9 +1,9 @@
-@prefix md: <https://repolex.ai/ontology/git-lex/md/> .
+@prefix md: <https://subtexture.org/ontology/git-lex/md/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://repolex.ai/ontology/git-lex/md> a owl:Ontology ;
+<https://subtexture.org/ontology/git-lex/md> a owl:Ontology ;
     rdfs:label "git-lex Markdown Ontology" ;
     rdfs:comment "Properties extracted from markdown body text. Links, structure, and content." ;
     owl:versionInfo "0.2" .

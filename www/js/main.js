@@ -220,7 +220,7 @@ async function loadRepoInfo() {
     // Read repo metadata from the git-lex:Repo node (NamedGraph/repo —
     // genesisSha + one property per repo.yml key, rebuilt each sync).
     const meta = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         SELECT ?repo ?name ?kit ?version ?created ?genesis WHERE {
             ?repo a gl:Repo .
             OPTIONAL { ?repo gl:name ?name }
@@ -244,7 +244,7 @@ async function loadRepoInfo() {
 
     // Count commits
     const commits = await sparql(`
-        PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+        PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
         SELECT (COUNT(?c) AS ?n) WHERE {
             GRAPH <${COMMITS_GRAPH}> { ?c a g2:Commit }
         }
@@ -258,7 +258,7 @@ async function loadRepoInfo() {
     // that cannot be true. Fold each Thing onto its File first, the same
     // collapse the graph view does, and the count becomes 126.
     const docs = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         SELECT (COUNT(DISTINCT ?doc) AS ?n) WHERE {
             GRAPH <${NOW_GRAPH}> {
                 ?d a ?type .
@@ -282,28 +282,28 @@ async function loadRepoInfo() {
 //   filter until the whole fleet re-anchors, then remove
 // - RDF/OWL/SHACL meta types are infrastructure
 const HIDDEN_TYPE_PREFIXES = [
-    'https://repolex.ai/ontology/lex-upper/',
-    'https://repolex.ai/ontology/lex-o/',
+    'https://subtexture.org/ontology/lex-upper/',
+    'https://subtexture.org/ontology/lex-o/',
     'http://www.w3.org/2002/07/owl',
     'http://www.w3.org/2000/01/rdf-schema',
     'http://www.w3.org/1999/02/22-rdf-syntax-ns',
     'http://www.w3.org/ns/shacl',
 ];
 
-const FM_TITLE = 'https://repolex.ai/ontology/git-lex/fm/title';
-const GL_NS = 'https://repolex.ai/ontology/git-lex/';
-const G2_NS = 'https://repolex.ai/ontology/git-lex/git2/';
+const FM_TITLE = 'https://subtexture.org/ontology/git-lex/fm/title';
+const GL_NS = 'https://subtexture.org/ontology/git-lex/';
+const G2_NS = 'https://subtexture.org/ontology/git-lex/git2/';
 const GL_NAME = GL_NS + 'name';
 
 // The one-graph store shape (subtexture docs/git-lex/2026_07_21_ONE_GRAPH_AS_
 // SHIPPED.md). These graph IRIs are the same in every git-lex repo on earth —
 // no per-repo derivation needed.
-const ONE_GRAPH     = 'https://repolex.ai/git-lex/LexHistoryGraph';
-const NOW_GRAPH     = 'https://repolex.ai/git-lex/NamedGraph/now';
-const COMMITS_GRAPH = 'https://repolex.ai/git-lex/NamedGraph/commits';
+const ONE_GRAPH     = 'https://subtexture.org/git-lex/LexHistoryGraph';
+const NOW_GRAPH     = 'https://subtexture.org/git-lex/NamedGraph/now';
+const COMMITS_GRAPH = 'https://subtexture.org/git-lex/NamedGraph/commits';
 
 // Re-anchored File subject base: FILE_BASE + uri-encoded repo-relative path.
-const FILE_BASE = 'https://repolex.ai/git-lex/File/';
+const FILE_BASE = 'https://subtexture.org/git-lex/File/';
 
 // Per-type label predicate. Returned in priority order — first one that has
 // values for the subject wins. Falls back to gl:name / fm:title, then
@@ -388,8 +388,8 @@ async function loadClassCounts() {
 // or lie under rebase/amend).
 async function loadCommitTimeline() {
     const rows = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
-        PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
+        PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
         SELECT ?c ?ord ?when ?msg ?author (COUNT(?e) AS ?n) WHERE {
             GRAPH <${COMMITS_GRAPH}> {
                 ?c a g2:Commit ; g2:ordinalDerived ?ord ; g2:author ?sig .
@@ -511,7 +511,7 @@ async function loadRecentCommits(limit = 30) {
     // Pull commit-level info first. Recency = DESC ordinal (the ordering
     // authority), not author date.
     const rows = await sparql(`
-        PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+        PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
         SELECT ?c ?msg ?author ?when WHERE {
             GRAPH <${COMMITS_GRAPH}> {
                 ?c a g2:Commit ; g2:ordinalDerived ?ord .
@@ -535,7 +535,7 @@ async function loadRecentCommits(limit = 30) {
     const commitUris = rows.map(r => `<${r.c}>`).join(' ');
     const changes = await sparql(`
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         SELECT ?c ?doc WHERE {
             VALUES ?c { ${commitUris} }
             GRAPH <${ONE_GRAPH}> {
@@ -546,9 +546,9 @@ async function loadRecentCommits(limit = 30) {
     `);
 
     // Group touched docs by commit. Re-anchored stores use
-    // https://repolex.ai/git-lex/File/<uri-encoded repo-relative path>
+    // https://subtexture.org/git-lex/File/<uri-encoded repo-relative path>
     // (path verbatim from repo root, extension kept). Pre-re-anchor stores
-    // used https://repolex.ai/<repo>/<path>; keep that derivation as the
+    // used https://subtexture.org/<repo>/<path>; keep that derivation as the
     // fallback until the whole fleet migrates.
     const byCommit = {};
     changes.forEach(row => {
@@ -679,7 +679,7 @@ const GRAPH_HIDDEN_TYPES = [
     'http://www.w3.org/2000/01/rdf-schema',
     'http://www.w3.org/1999/02/22-rdf-syntax-ns',
     'http://www.w3.org/ns/shacl',
-    'https://repolex.ai/ontology/lex-o/',
+    'https://subtexture.org/ontology/lex-o/',
 ];
 
 // Types every document gets regardless of what it means. A doc that also
@@ -689,9 +689,9 @@ const GRAPH_HIDDEN_TYPES = [
 // off is what made every collapsed document a coin flip between its real
 // class and a generic gray dot.
 const GENERIC_DOC_TYPES = [
-    'https://repolex.ai/ontology/lex-upper/',
-    'https://repolex.ai/ontology/git-lex/lex/',
-    'https://repolex.ai/ontology/git-lex/File',
+    'https://subtexture.org/ontology/lex-upper/',
+    'https://subtexture.org/ontology/git-lex/lex/',
+    'https://subtexture.org/ontology/git-lex/File',
 ];
 
 // When a subject has multiple types, pick the most-specific one. Kit classes
@@ -716,7 +716,7 @@ function pickCanonicalType(types) {
 // else with an IRI object is a statement one document makes about another.
 async function fetchDocEdges() {
     const rows = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         SELECT ?from ?predicate ?target WHERE {
             GRAPH <${NOW_GRAPH}> {
@@ -783,8 +783,8 @@ async function loadGraph() {
         // in the wild; if a later api_viz_nodes collapses them itself, this
         // map simply finds nothing to remap and the code is a no-op.
         sparql(`
-            PREFIX gl: <https://repolex.ai/ontology/git-lex/>
-            PREFIX fm: <https://repolex.ai/ontology/git-lex/fm/>
+            PREFIX gl: <https://subtexture.org/ontology/git-lex/>
+            PREFIX fm: <https://subtexture.org/ontology/git-lex/fm/>
             SELECT ?thing ?file ?title WHERE {
                 GRAPH <${NOW_GRAPH}> {
                     ?thing gl:fileId ?file .
@@ -803,7 +803,7 @@ async function loadGraph() {
         // Receipt: my own memory index carried a broken link for weeks; the
         // graph knew, and had no way to say so.
         sparql(`
-            PREFIX md: <https://repolex.ai/ontology/git-lex/md/>
+            PREFIX md: <https://subtexture.org/ontology/git-lex/md/>
             SELECT ?s ?v WHERE {
                 GRAPH <${NOW_GRAPH}> { ?s md:unresolvedLink ?v }
             }
@@ -816,7 +816,7 @@ async function loadGraph() {
         if (r.thing && r.file) fileOfThing[r.thing] = r.file;
         if (r.file && r.title) titleOfFile[r.file] = r.title;
     });
-    const MD_LINKS_TO = 'https://repolex.ai/ontology/git-lex/md/linksTo';
+    const MD_LINKS_TO = 'https://subtexture.org/ontology/git-lex/md/linksTo';
     // Endpoints go through the SAME join the nodes do. The collapse re-keys
     // every node to its File IRI, so an edge that arrives on the Thing plane
     // — every kit object-property, soul:relatedToPursuitId and its kin —
@@ -858,7 +858,7 @@ async function loadGraph() {
     // they flow through machinery that already existed: they become dead-end
     // stub nodes with dashed edges, so a link to something that isn't there
     // stays VISIBLE instead of being a graph that is quietly two edges smaller.
-    const MD_UNRESOLVED = 'https://repolex.ai/ontology/git-lex/md/unresolvedLink';
+    const MD_UNRESOLVED = 'https://subtexture.org/ontology/git-lex/md/unresolvedLink';
     unresolvedRows.forEach(r => {
         if (!r.s || !r.v) return;
         edges.push({ s: r.s, o: r.v, p: MD_UNRESOLVED, resolved: false });
@@ -938,7 +938,7 @@ async function loadGraph() {
                 ?cls a owl:Class .
                 OPTIONAL { ?cls rdfs:label ?label }
             }
-            FILTER(STRSTARTS(STR(?g), "https://repolex.ai/ontology/kit/"))
+            FILTER(STRSTARTS(STR(?g), "https://subtexture.org/ontology/kit/"))
         }
     `);
     tboxClasses.forEach(r => {
@@ -1637,8 +1637,8 @@ async function resolveWikilink(target) {
     // directly (fm:path is gone under one-graph). Label arms: gl:name is the
     // canonical label; fm:title survives for title-carrying frontmatter.
     const query = `
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
-        PREFIX fm: <https://repolex.ai/ontology/git-lex/fm/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
+        PREFIX fm: <https://subtexture.org/ontology/git-lex/fm/>
         SELECT ?s ?label WHERE {
             GRAPH <${NOW_GRAPH}> {
                 {
@@ -2126,7 +2126,7 @@ function resizeHistoryCanvas() {
 // hold statement events" — the old per-repo URI probing dance is gone.
 async function detectHistoryGraph() {
     const probe = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         SELECT (COUNT(*) AS ?n) WHERE {
             GRAPH <${ONE_GRAPH}> {
                 { ?e gl:assertedIn ?c } UNION { ?e gl:retractedIn ?c }
@@ -2156,8 +2156,8 @@ async function initHistory() {
     // commits join from `git lex log` (cmd_log). g2:ordinalDerived is the
     // ordering authority — author dates can tie or lie under rebase/amend.
     const rows = await sparql(`
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
-        PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
+        PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
         SELECT DISTINCT ?commit ?ord ?when ?msg WHERE {
             GRAPH <${ONE_GRAPH}> {
                 { ?e gl:assertedIn ?commit } UNION { ?e gl:retractedIn ?commit }
@@ -2224,7 +2224,7 @@ async function histStep() {
     const commit = hist.commits[hist.idx];
     const events = await sparql(`
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+        PREFIX gl: <https://subtexture.org/ontology/git-lex/>
         SELECT ?s ?p ?o ?op WHERE {
             GRAPH ${hist.graphUri} {
                 ?e rdf:reifies <<( ?s ?p ?o )>> .
@@ -2256,7 +2256,7 @@ async function histStep() {
     }
 
     const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-    const FM_PREFIX = 'https://repolex.ai/ontology/git-lex/fm/';
+    const FM_PREFIX = 'https://subtexture.org/ontology/git-lex/fm/';
     events.forEach(e => {
         // Exact match — substring ".includes('type')" matched git:changeType,
         // git:type, future *.contentType, etc.
@@ -2680,15 +2680,15 @@ async function initSoulView() {
         fetch(API + '/api/viz/nodes').then(r => r.json()).then(d => d.results || []).catch(() => []),
         fetchDocEdges(),
         sparql(`
-            PREFIX gl: <https://repolex.ai/ontology/git-lex/>
+            PREFIX gl: <https://subtexture.org/ontology/git-lex/>
             SELECT ?thing ?file WHERE { GRAPH <${NOW_GRAPH}> { ?thing gl:fileId ?file } }
         `).catch(() => []),
         // MIN(ordinal) over every fact ever asserted about a subject = the
         // commit the document was born in. ordinalDerived is the ordering
         // authority; author dates tie and lie under rebase.
         sparql(`
-            PREFIX gl: <https://repolex.ai/ontology/git-lex/>
-            PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+            PREFIX gl: <https://subtexture.org/ontology/git-lex/>
+            PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
             PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
             SELECT ?s (MIN(?ord) AS ?born) (COUNT(?e) AS ?events) WHERE {
                 GRAPH <${ONE_GRAPH}> { ?e rdf:reifies <<( ?s ?p ?o )>> ; gl:assertedIn ?c }
@@ -2699,7 +2699,7 @@ async function initSoulView() {
         // ticks say "a turn closed here" and nothing about WHEN, and the rim
         // just stops.
         sparql(`
-            PREFIX g2: <https://repolex.ai/ontology/git-lex/git2/>
+            PREFIX g2: <https://subtexture.org/ontology/git-lex/git2/>
             SELECT ?ord ?when WHERE {
                 GRAPH <${COMMITS_GRAPH}> {
                     ?c g2:ordinalDerived ?ord ; g2:author ?sig .
@@ -2763,7 +2763,7 @@ function soulBuild(nodeRows, edgeRows, aliasRows, bornRows, dateRows) {
     // the loudest colour to the least meaningful thing on screen. It goes last
     // and it goes grey. (My own standing complaint about this palette, finally
     // applied to my own view; caught by my other seat reading the render.)
-    const GENERIC_FILE = 'https://repolex.ai/ontology/git-lex/File';
+    const GENERIC_FILE = 'https://subtexture.org/ontology/git-lex/File';
     const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
     const meaningful = ranked.filter(([uri]) => uri !== GENERIC_FILE);
     const generic = ranked.filter(([uri]) => uri === GENERIC_FILE);

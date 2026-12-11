@@ -29,8 +29,8 @@ try:
 except ImportError:
     sys.exit("needs rdflib:  pip install rdflib")
 
-GITLEX = "https://repolex.ai/ontology/git-lex/"
-SUBTEXTURE = "https://repolex.ai/ontology/subtexture/"
+GITLEX = "https://subtexture.org/ontology/git-lex/"
+SUBTEXTURE = "https://subtexture.org/ontology/subtexture/"
 THING = URIRef(GITLEX + "Thing")
 SUBTEXTURE_THING = URIRef(SUBTEXTURE + "Thing")
 THING_ROOTS = {THING, SUBTEXTURE_THING}

@@ -2,9 +2,9 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix git: <https://repolex.ai/ontology/git-lex/git/> .
+@prefix git: <https://subtexture.org/ontology/git-lex/git/> .
 
-<https://repolex.ai/ontology/git-lex/git/> a owl:Ontology ;
+<https://subtexture.org/ontology/git-lex/git/> a owl:Ontology ;
     rdfs:label "git-lex Git Ontology" ;
     rdfs:comment "Classes and properties for git objects translated into RDF by git-lex, plus the sync-diff annotation vocabulary." ;
     owl:versionInfo "0.3.0" .
