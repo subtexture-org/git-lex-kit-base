@@ -10,7 +10,7 @@
 git-lex: a owl:Ontology ;
     rdfs:label "git-lex Core Ontology" ;
     rdfs:comment "The vocabulary git-lex authors about the markdown documents it tracks." ;
-    owl:versionInfo "0.26.0" .
+    owl:versionInfo "0.27.0" .
 
 git-lex:File a owl:Class ;
     rdfs:label "File" ;
@@ -301,3 +301,29 @@ git-lex:retractedIn a owl:ObjectProperty ;
     rdfs:range git2:Commit ;
     rdfs:label "retracted in" ;
     rdfs:comment "The commit in which this statement left the graph. Nothing is deleted (events are append-only); this event records that the statement is no longer asserted as of this commit." .
+
+# Statements a finished sync makes about the store itself. Each sits in the
+# store's unnamed (default) graph, with the store's root address as subject
+# (https://subtexture.org/{squad}/{username}/) and a plain string as object.
+# No rdfs:domain: the store root has no class yet, and these must never be
+# scaffolded onto git-lex:Thing or any document class.
+#
+# syncedUnder and nowViewCopy are opaque tokens: compare them for equality,
+# never parse them. syncedUnder is a hash over the program's build, the
+# store's root address and the bytes of each installed kit ontology, and is
+# written before syncedTo, so a sync killed between the two is redone.
+
+git-lex:syncedTo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "synced to" ;
+    rdfs:comment "Full commit SHA the store is synced to, written last in the unnamed graph. Absent means unsynced or mid-rebuild." .
+
+git-lex:syncedUnder a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "synced under" ;
+    rdfs:comment "Opaque build-and-ontology fingerprint under which the store was synced; compare for equality only. A mismatch forces a rebuild even at the same commit." .
+
+git-lex:nowViewCopy a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "now view copy" ;
+    rdfs:comment "Opaque token tying the beside-store now-view text copy to this store; sync diffs text only when the copy's token matches." .
